@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Prestamo extends Model
 {
     //
-    protected $table = 'Prestamos';
+    protected $table = 'prestamos';
     public $timestamps = false;
 
     protected function casts(): array
@@ -18,5 +18,9 @@ class Prestamo extends Model
             'fecha_fin' => 'datetime',
             'creado_en' => 'datetime',
         ];
+    }
+    public function usuario(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'usuario_id');
     }
 }
