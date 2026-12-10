@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('prestamos', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('usuario_id')->constrained('users');
+            $table->foreignId('operador_id')->constrained('users');
+            $table->foreignId('aprobado_por')->nullable()->constrained('users');
         });
     }
 
