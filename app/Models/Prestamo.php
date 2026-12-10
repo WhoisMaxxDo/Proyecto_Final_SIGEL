@@ -23,4 +23,13 @@ class Prestamo extends Model
     {
         return $this->belongsTo(User::class, 'usuario_id');
     }
+    public function operador(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'operador_id');
+    }
+
+    public function aprobador(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'aprobado_por');
+    }
 }
