@@ -16,6 +16,20 @@ return new class extends Migration
             $table->foreignId('usuario_id')->constrained('users');
             $table->foreignId('operador_id')->constrained('users');
             $table->foreignId('aprobado_por')->nullable()->constrained('users');
+            
+            $table->enum('estado', [
+                'solicitado',
+                'aprobado',
+                'entregado',
+                'devuelto',
+                'cancelado',
+            ])->default('solicitado');
+
+            $table->dateTime('fecha_inicio');
+            $table->dateTime('fecha_fin');
+            $table->dateTime('creado_en')->useCurrent();
+
+            $table->index(['estado', 'fecha_inicio', 'fecha_fin']);
         });
     }
 
