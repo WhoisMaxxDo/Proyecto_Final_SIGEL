@@ -18,4 +18,14 @@ class CalendarioService
 
         return $dias;
     }
+    public function reservaOcupaDia(
+        CarbonInterface $inicioReserva,
+        CarbonInterface $finReserva,
+        CarbonImmutable $dia
+    ): bool {
+        $inicioDia = $dia->startOfDay();
+        $finDia = $inicioDia->addDay();
+
+        return $inicioReserva->lt($finDia) && $finReserva->gt($inicioDia);
+    }
 }
