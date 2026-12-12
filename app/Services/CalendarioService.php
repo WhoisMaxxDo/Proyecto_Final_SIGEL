@@ -4,6 +4,8 @@ namespace App\Services;
 
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class CalendarioService
 {
@@ -61,5 +63,15 @@ class CalendarioService
         }
 
         return $filas;
+    }
+    public function equiposPrestables(): Collection
+    {
+        return DB::table('equipos')
+            ->join('categorias', 'categorias.id', '=', 'equipos.categoria_id')
+            ->where('equipos.estado', 'disponible')
+            ->whereNull('equipos.eliminado_en')
+            ->whereNull('categorias.eliminado_en')
+            ->orderBy('equipos.nombre')
+            ->get(['equipos.id', 'equipos.nombre']);
     }
 }
