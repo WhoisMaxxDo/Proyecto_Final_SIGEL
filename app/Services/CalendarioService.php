@@ -91,4 +91,17 @@ class CalendarioService
                 'prestamos.fecha_fin',
             ]);
     }
+    public function agruparReservasPorEquipo(iterable $reservas): array
+    {
+        $reservasPorEquipo = [];
+
+        foreach ($reservas as $reserva) {
+            $reservasPorEquipo[$reserva->equipo_id][] = [
+                'inicio' => CarbonImmutable::parse($reserva->fecha_inicio, 'America/Costa_Rica'),
+                'fin' => CarbonImmutable::parse($reserva->fecha_fin, 'America/Costa_Rica'),
+            ];
+        }
+
+        return $reservasPorEquipo;
+    }
 }
