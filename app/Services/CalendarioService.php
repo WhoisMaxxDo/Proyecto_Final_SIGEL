@@ -46,4 +46,20 @@ class CalendarioService
 
         return $ocupacion;
     }
+    public function filasPorEquipo(array $dias, iterable $equipos, array $reservasPorEquipo): array
+    {
+        $filas = [];
+
+        foreach ($equipos as $equipo) {
+            $reservas = $reservasPorEquipo[$equipo->id] ?? [];
+
+            $filas[] = [
+                'id' => $equipo->id,
+                'nombre' => $equipo->nombre,
+                'ocupacion' => $this->ocupacionSemanal($dias, $reservas),
+            ];
+        }
+
+        return $filas;
+    }
 }
