@@ -15,6 +15,20 @@
             Semana siguiente
         </a>
     </nav>
-    <x-calendario-semanal :dias="$dias" />
+    <x-calendario-semanal :dias="$dias">
+        @forelse ($filas ?? [] as $fila)
+            <tr>
+                <th scope="row">{{ $fila['nombre'] }}</th>
+
+                @foreach ($dias as $dia)
+                    <td>{{ $fila['ocupacion'][$dia->toDateString()] ? 'Ocupado' : 'Libre' }}</td>
+                @endforeach
+            </tr>
+        @empty
+            <tr>
+                <td colspan="{{ count($dias) + 1 }}">No hay equipos para mostrar.</td>
+            </tr>
+        @endforelse
+    </x-calendario-semanal>
 </body>
 </html>
