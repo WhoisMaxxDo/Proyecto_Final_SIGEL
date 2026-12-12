@@ -17,7 +17,7 @@ class PrestamoService
             'cancelado' => [],
         ];
 
-        $estadosPermitidos = $transiciones[$pretamo->estado] ?? [];
+        $estadosPermitidos = $transiciones[$prestamo->estado] ?? [];
 
         if (!in_array($nuevoEstado, $estadosPermitidos, true))
             {
