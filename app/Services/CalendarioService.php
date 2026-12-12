@@ -74,4 +74,21 @@ class CalendarioService
             ->orderBy('equipos.nombre')
             ->get(['equipos.id', 'equipos.nombre']);
     }
+    public function reservasActivasDeSemana(array $dias, array $equipoIds): Collection
+    {
+        $inicioSemana = $dias[0]->startOfDay();
+        $finSemana = $inicioSemana->addWeek();
+
+        return DB::table('prestamo_detalle')
+            ->join('prestamos', 'prestamos.id', '=', 'prestamo_detalle.prestamo_id')
+            ->whereIn('prestamo_detalle.equipo_id', $equipoIds)
+            ->whereIn('prestamos.estado', ['solicitado', 'aprobado', 'entregado'])
+            ->where('prestamos.fecha_inicio', '<', $finSemana->toDateTimeString())
+            ->where('prestamos.fecha_fin', '>', $inicioSemana->toDateTimeString())
+            ->get([
+                'prestamo_detalle.equipo_id',
+                'prestamos.fecha_inicio',
+                'prestamos.fecha_fin',
+            ]);
+    }
 }
