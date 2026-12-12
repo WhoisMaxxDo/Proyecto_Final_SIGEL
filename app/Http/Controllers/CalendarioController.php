@@ -5,14 +5,20 @@ namespace App\Http\Controllers;
 use App\Services\CalendarioService;
 use Carbon\CarbonImmutable;
 use Illuminate\View\View;
+use App\Http\Requests\VerCalendarioRequest;
 
 class CalendarioController extends Controller
 {
-    public function index(CalendarioService $calendarioService): View
-    {
-        $hoy = CarbonImmutable::today('america/Costa_Rica');
-        $dias = $calendarioService->diasDeSemana($hoy);
+    public function index(VerCalendarioRequest $request, CalendarioService $calendarioService): View
+        {
+            $datos = $request->validated();
 
-        return view('calendario.index', ['dias' => $dias]);
-    }
+            if (isset($datos['semana'])) {
+                $fecha = CarbonImmutable::parse($datos['semana'], 'America/Costa_Rica');
+            } else {
+                $fecha = CarbonImmutable::today('America/Costa_Rica');
+            }
+            $dias = $calendarioService->diasDeSemana($fecha);
+            return view('calendario.index', ['dias' => $dias]);
+        }
 }
