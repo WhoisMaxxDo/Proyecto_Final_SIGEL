@@ -104,4 +104,18 @@ class CalendarioService
 
         return $reservasPorEquipo;
     }
+    public function filasDeSemana(array $dias): array
+    {
+        $equipos = $this->equiposPrestables();
+
+        if ($equipos->isEmpty()) {
+            return [];
+        }
+
+        $equipoIds = $equipos->pluck('id')->all();
+        $reservas = $this->reservasActivasDeSemana($dias, $equipoIds);
+        $reservasPorEquipo = $this->agruparReservasPorEquipo($reservas);
+
+        return $this->filasPorEquipo($dias, $equipos, $reservasPorEquipo);
+    }
 }
