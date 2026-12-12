@@ -50,3 +50,27 @@ Cuando la aplicación esté lista, aquí vamos a agregar los pasos de MySQL, las
 ## Reparto
 
 Las tareas de cada integrante están en [REPARTO.md](REPARTO.md).
+
+## Acuerdo entre acceso, inventario y préstamos (SINCRONIZACION - LOGIN)
+
+### Inicio de sesión y usuarios
+
+- Usamos la tabla `users` y el modelo `User` que ya trae Laravel.
+- Alejandro crea una pantalla de inicio de sesión con una ruta GET llamada `login`.
+  Las páginas de préstamos usan `auth`, así que Laravel puede mandar ahí a quien
+  todavía no inició sesión.
+- Alejandro se encarga de la sesión, «Recordarme» y los permisos. Antes de conectar
+  los módulos, acordamos cómo consultar el rol y si una cuenta está activa.
+- El préstamo guarda por separado a quien recibe los equipos (`usuario_id`),
+  a quien lo registra (`operador_id`) y a quien lo aprueba (`aprobado_por`).
+  La persona que registra o aprueba se toma de la sesión, no del formulario.
+
+### Equipos y categorías
+
+- Alejandro crea la tabla `equipos` con una llave principal `id` usando `$table->id()`.
+- Para préstamos y calendario usamos `codigo`, `nombre`, `estado`, `categoria_id`
+  y `eliminado_en`. Conservamos los estados `disponible`, `mantenimiento` y `baja`.
+- La tabla `categorias` conserva `dias_max_prestamo` y `eliminado_en` para que
+  préstamos pueda revisar el plazo permitido y si la categoría sigue activa.
+- Donald crea `prestamo_detalle` para relacionar cada solicitud con uno o varios
+  equipos. La migración de `equipos` tiene que ejecutarse primero.
