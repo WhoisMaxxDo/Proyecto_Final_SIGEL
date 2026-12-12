@@ -28,4 +28,22 @@ class CalendarioService
 
         return $inicioReserva->lt($finDia) && $finReserva->gt($inicioDia);
     }
+    public function ocupacionSemanal(array $dias, iterable $reservasActivas): array
+    {
+        $ocupacion = [];
+
+        foreach ($dias as $dia) {
+            $ocupacion[$dia->toDateString()] = false;
+        }
+
+        foreach ($reservasActivas as $reserva) {
+            foreach ($dias as $dia) {
+                if ($this->reservaOcupaDia($reserva['inicio'], $reserva['fin'], $dia)) {
+                    $ocupacion[$dia->toDateString()] = true;
+                }
+            }
+        }
+
+        return $ocupacion;
+    }
 }
