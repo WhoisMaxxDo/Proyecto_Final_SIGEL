@@ -12,4 +12,11 @@ class PrestamoController extends Controller
     {
         return view('prestamos.crear');
     }
+    public function store(RegistrarPrestamoRequest $request): RedirectResponse
+    {
+        return redirect()
+            ->route('prestamos.create')
+            ->withInput($request->validated())
+            ->with('mensaje', 'Las fechas son válidas.');
+    }
 }
