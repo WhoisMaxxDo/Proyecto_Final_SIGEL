@@ -15,7 +15,7 @@ use Illuminate\Http\Request;
 class PrestamoController extends Controller
 {
 
-    public function index(PrestamoService $servicio): View
+    public function index(Request $request, PrestamoService $servicio): View
     {
         $prestamos = Prestamo::query()
             ->with('usuario:id,name')
@@ -26,11 +26,16 @@ class PrestamoController extends Controller
 
         foreach ($prestamos as $prestamo) {
             $cancelables[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'cancelado');
+            $aprobables[$prestamo->id] = $servicio->puedeAprobar(
+                $prestamo,
+                (int) $request->user()->id
+            );
         }
 
         return view('prestamos.index', [
             'prestamos' => $prestamos,
             'cancelables' => $cancelables,
+            'aprobables' => $aprobables,
         ]);
     }
     public function create(): View
@@ -79,5 +84,17 @@ class PrestamoController extends Controller
 
         return redirect()->route('prestamos.index')
             ->with('mensaje', 'Se cancelo el prestamo.');
+    }
+    public function aprobar(Request $request, int $prestamo, PrestamoService $servicio): RedirectResponse
+    {
+        try {
+            $servicio->aprobar($prestamo, (int) $request->user()->id);
+        } catch (DomainException $error) {
+            return redirect()->route('prestamos.index')
+                ->withErrors(['prestamo' => $error->getMessage()]);
+        }
+
+        return redirect()->route('prestamos.index')
+            ->with('mensaje', 'Se aprobo el prestamo.');
     }
 }

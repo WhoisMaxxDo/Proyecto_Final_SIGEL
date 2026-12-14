@@ -27,3 +27,8 @@ Route::post('/prestamos/{prestamo}/cancelar', [PrestamoController::class, 'cance
     ->whereNumber('prestamo')
     ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.cancelar');
+
+Route::post('/prestamos/{prestamo}/aprobar', [PrestamoController::class, 'aprobar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.aprobar');
