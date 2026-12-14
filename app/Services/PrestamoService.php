@@ -7,6 +7,7 @@ use DomainException;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
+use Carbon\CarbonImmutable;
 
 class PrestamoService
 {
@@ -86,5 +87,62 @@ class PrestamoService
                 throw new DomainException('La duración supera el límite de una categoría.');
             }
         }
+    }
+    public function registrar(
+        int $usuarioId,
+        int $operadorId,
+        array $equipoIds,
+        CarbonImmutable $inicio,
+        CarbonImmutable $fin
+    ): Prestamo {
+        $inicio = $inicio->setTimezone('America/Costa_Rica');
+        $fin = $fin->setTimezone('America/Costa_Rica');
+
+        if ($inicio->lte(CarbonImmutable::now('America/Costa_Rica'))) {
+            throw new DomainException('El inicio del préstamo debe estar en el futuro.');
+        }
+
+        if ($fin->lte($inicio)) {
+            throw new DomainException('El fin del préstamo debe ser después del inicio.');
+        }
+
+        return DB::transaction(function () use ($usuarioId, $operadorId, $equipoIds, $inicio, $fin) {
+            $usuario = DB::table('users')
+                ->where('id', $usuarioId)
+                ->lockForUpdate()
+                ->first(['id']);
+
+            if ($usuario === null) {
+                throw new DomainException('El usuario seleccionado no existe.');
+            }
+
+            $equipos = $this->bloquearEquiposPrestables($equipoIds);
+            $this->validarDuracionPorCategoria($equipos, $inicio, $fin);
+
+            if ($this->existeTraslape($equipoIds, $inicio, $fin)) {
+                throw new DomainException('Uno de los equipos ya está reservado en ese horario.');
+            }
+
+            $prestamo = new Prestamo();
+            $prestamo->usuario_id = $usuarioId;
+            $prestamo->operador_id = $operadorId;
+            $prestamo->estado = 'solicitado';
+            $prestamo->fecha_inicio = $inicio->toDateTimeString();
+            $prestamo->fecha_fin = $fin->toDateTimeString();
+            $prestamo->save();
+
+            $detalles = [];
+
+            foreach ($equipoIds as $equipoId) {
+                $detalles[] = [
+                    'prestamo_id' => $prestamo->id,
+                    'equipo_id' => $equipoId,
+                ];
+            }
+
+            DB::table('prestamo_detalle')->insert($detalles);
+
+            return $prestamo;
+        });
     }
 }
