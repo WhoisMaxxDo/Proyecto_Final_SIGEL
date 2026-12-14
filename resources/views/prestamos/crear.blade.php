@@ -46,6 +46,10 @@
             @error('equipo_ids')
                 <p>{{ $message }}</p>
             @enderror
+
+            @error('equipo_ids.*')
+                <p>{{ $message }}</p>
+            @enderror
         </fieldset>
         <p>
             <label for="fecha_inicio">Fecha y hora de inicio</label>
