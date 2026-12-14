@@ -4,6 +4,8 @@ namespace App\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use App\Models\Prestamo;
+use Illuminate\Support\Facades\Log;
 
 class RevisarPrestamosAtrasados implements ShouldQueue
 {
