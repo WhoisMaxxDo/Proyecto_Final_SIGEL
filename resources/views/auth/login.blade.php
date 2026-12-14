@@ -11,6 +11,10 @@
         <p>{{ session('mensaje') }}</p>
     @endif
 
+    @if ($errors->any())
+        <p>{{ $errors->first() }}</p>
+    @endif
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 
@@ -18,18 +22,12 @@
             <label for="email">Correo</label>
             <input type="email" id="email" name="email"
                 value="{{ old('email') }}" required autofocus autocomplete="username">
-            @error('email')
-                <span>{{ $message }}</span>
-            @enderror
         </p>
 
         <p>
             <label for="password">Contraseña</label>
             <input type="password" id="password" name="password"
                 required autocomplete="current-password">
-            @error('password')
-                <span>{{ $message }}</span>
-            @enderror
         </p>
 
         <p>
