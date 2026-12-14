@@ -10,18 +10,28 @@ use Carbon\CarbonImmutable;
 use DomainException;
 use App\Models\User;
 use App\Models\Prestamo;
+use Illuminate\Http\Request;
 
 class PrestamoController extends Controller
 {
 
-    public function index(): View
+    public function index(PrestamoService $servicio): View
     {
         $prestamos = Prestamo::query()
             ->with('usuario:id,name')
             ->orderByDesc('id')
             ->simplePaginate(10);
 
-        return view('prestamos.index', ['prestamos' => $prestamos]);
+        $cancelables = [];
+
+        foreach ($prestamos as $prestamo) {
+            $cancelables[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'cancelado');
+        }
+
+        return view('prestamos.index', [
+            'prestamos' => $prestamos,
+            'cancelables' => $cancelables,
+        ]);
     }
     public function create(): View
     {
@@ -56,5 +66,18 @@ class PrestamoController extends Controller
         return redirect()
             ->route('prestamos.index')
             ->with('mensaje', 'Se registrp el prestamo #' . $prestamo->id . '.');
+        }
+    }
+    public function cancelar(Request $request, int $prestamo, PrestamoService $servicio): RedirectResponse
+    {
+        try {
+            $servicio->cancelar($prestamo, (int) $request->user()->id);
+        } catch (DomainException $error) {
+            return redirect()->route('prestamos.index')
+                ->withErrors(['prestamo' => $error->getMessage()]);
+        }
+
+        return redirect()->route('prestamos.index')
+            ->with('mensaje', 'Se cancelo el prestamo.');
     }
 }

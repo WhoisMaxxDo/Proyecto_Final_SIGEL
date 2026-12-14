@@ -23,3 +23,7 @@ Route::post('/prestamos', [PrestamoController::class, 'store'])
 Route::get('/calendario', [CalendarioController::class, 'index'])
     ->middleware('auth')
     ->name('calendario.index');
+Route::post('/prestamos/{prestamo}/cancelar', [PrestamoController::class, 'cancelar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.cancelar');
