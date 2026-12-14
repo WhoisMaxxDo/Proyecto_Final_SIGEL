@@ -54,34 +54,40 @@ class PrestamoService
     public function aprobar(int $prestamoId, int $actorId): void
     {
         DB::transaction(function () use ($prestamoId, $actorId): void {
-            $equipoIds = DB::table('prestamo_detalle')
-                ->where('prestamo_id', $prestamoId)
-                ->orderBy('equipo_id')
-                ->pluck('equipo_id')
-                ->all();
-
-            if ($equipoIds === []) {
-                throw new DomainException('El prestamo no tiene equipos para aprobar.');
-            }
-
-            $equipos = $this->bloquearEquiposPrestables($equipoIds);
-            $prestamo = Prestamo::query()->lockForUpdate()->findOrFail($prestamoId);
-
-            $this->validarCambioEstado($prestamo, 'aprobado', $actorId);
-
-            $inicio = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_inicio'), 'America/Costa_Rica');
-            $fin = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_fin'), 'America/Costa_Rica');
-
-            $this->validarDuracionPorCategoria($equipos, $inicio, $fin);
-
-            if ($this->existeTraslape($equipoIds, $inicio, $fin, $prestamoId)) {
-                throw new DomainException('Uno de los equipos ya esta reservado en ese horario.');
-            }
+            [$prestamo] = $this->revisarEquiposParaCambio($prestamoId, 'aprobado', $actorId);
 
             $prestamo->estado = 'aprobado';
             $prestamo->aprobado_por = $actorId;
             $prestamo->save();
         });
+    }
+    private function revisarEquiposParaCambio(int $prestamoId, string $nuevoEstado, int $actorId): array
+    {
+        $equipoIds = DB::table('prestamo_detalle')
+            ->where('prestamo_id', $prestamoId)
+            ->orderBy('equipo_id')
+            ->pluck('equipo_id')
+            ->all();
+
+        if ($equipoIds === []) {
+            throw new DomainException('El prestamo no tiene equipos.');
+        }
+
+        $equipos = $this->bloquearEquiposPrestables($equipoIds);
+        $prestamo = Prestamo::query()->lockForUpdate()->findOrFail($prestamoId);
+
+        $this->validarCambioEstado($prestamo, $nuevoEstado, $actorId);
+
+        $inicio = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_inicio'), 'America/Costa_Rica');
+        $fin = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_fin'), 'America/Costa_Rica');
+
+        $this->validarDuracionPorCategoria($equipos, $inicio, $fin);
+
+        if ($this->existeTraslape($equipoIds, $inicio, $fin, $prestamoId)) {
+            throw new DomainException('Uno de los equipos ya esta reservado en ese horario.');
+        }
+
+        return [$prestamo, $equipoIds];
     }
     public function existeTraslape(
         array $equipoIds,
