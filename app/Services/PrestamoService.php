@@ -25,14 +25,19 @@ class PrestamoService
 
         return in_array($nuevoEstado, $estadosPermitidos, true);
     }
+    public function puedeAprobar(Prestamo $prestamo, int $actorId): bool
+    {
+        return $this->permiteTransicion($prestamo, 'aprobado')
+            && (int) $prestamo->operador_id !== $actorId;
+    }
     public function validarCambioEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void 
     {
 
         if (!$this->permiteTransicion($prestamo, $nuevoEstado)) {
             throw new DomainException('El cambio de estado no esta permitido.');
         }
-        if ($nuevoEstado === 'aprobado' && (int) $prestamo->operador_id === $actorId) {
-            throw new DomainException('Quien registra el préstamo no puede aprobarlo.');
+        if ($nuevoEstado === 'aprobado' && !$this->puedeAprobar($prestamo, $actorId)) {
+            throw new DomainException('Quien registra el prestamo no puede aprobarlo.');
         }
     }
     public function cancelar(int $prestamoId, int $actorId): void
