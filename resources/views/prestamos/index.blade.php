@@ -8,6 +8,9 @@
     <h1>Préstamos</h1>
     @if (session('mensaje'))
     <p>{{ session('mensaje') }}</p>
+    @error('prestamo')
+    <p>{{ $message }}</p>
+    @enderror
     @endif
     <a href="{{ route('prestamos.create') }}">Registrar préstamo</a>
 
@@ -19,6 +22,7 @@
                 <th>Inicio</th>
                 <th>Fin</th>
                 <th>Estado</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -29,10 +33,18 @@
                     <td>{{ $prestamo->fecha_inicio->format('d/m/Y H:i') }}</td>
                     <td>{{ $prestamo->fecha_fin->format('d/m/Y H:i') }}</td>
                     <td>{{ $prestamo->estado }}</td>
+                    <td>
+                        @if ($cancelables[$prestamo->id])
+                            <form method="POST" action="{{ route('prestamos.cancelar', ['prestamo' => $prestamo->id]) }}">
+                                @csrf
+                                <button type="submit">Cancelar</button>
+                            </form>
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Todavía no hay préstamos registrados.</td>
+                    <td colspan="6">Todavía no hay préstamos registrados.</td>
                 </tr>
             @endforelse
         </tbody>
