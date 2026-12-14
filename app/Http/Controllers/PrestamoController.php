@@ -61,12 +61,12 @@ class PrestamoController extends Controller
                 ->route('prestamos.create')
                 ->withInput($datos)
                 ->withErrors(['prestamo' => $error->getMessage()]);
-    
+        }
 
         return redirect()
             ->route('prestamos.index')
             ->with('mensaje', 'Se registrp el prestamo #' . $prestamo->id . '.');
-        }
+        
     }
     public function cancelar(Request $request, int $prestamo, PrestamoService $servicio): RedirectResponse
     {

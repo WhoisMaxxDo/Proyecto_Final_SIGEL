@@ -7,9 +7,11 @@
 <body>
     <h1>Préstamos</h1>
     @if (session('mensaje'))
-    <p>{{ session('mensaje') }}</p>
+        <p>{{ session('mensaje') }}</p>
+    @endif
+
     @error('prestamo')
-    <p>{{ $message }}</p>
+        <p>{{ $message }}</p>
     @enderror
     @endif
     <a href="{{ route('prestamos.create') }}">Registrar préstamo</a>
