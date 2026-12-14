@@ -98,4 +98,16 @@ class PrestamoController extends Controller
         return redirect()->route('prestamos.index')
             ->with('mensaje', 'Se aprobo el prestamo.');
     }
+    public function entregar(Request $request, int $prestamo, PrestamoService $servicio): RedirectResponse
+    {
+        try {
+            $servicio->entregar($prestamo, (int) $request->user()->id);
+        } catch (DomainException $error) {
+            return redirect()->route('prestamos.index')
+                ->withErrors(['prestamo' => $error->getMessage()]);
+        }
+
+        return redirect()->route('prestamos.index')
+            ->with('mensaje', 'Se entrego el prestamo.');
+    }
 }

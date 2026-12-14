@@ -32,3 +32,10 @@ Route::post('/prestamos/{prestamo}/aprobar', [PrestamoController::class, 'aproba
     ->whereNumber('prestamo')
     ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.aprobar');
+
+
+
+Route::post('/prestamos/{prestamo}/entregar', [PrestamoController::class, 'entregar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.entregar');
