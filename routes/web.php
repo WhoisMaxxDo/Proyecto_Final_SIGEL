@@ -9,11 +9,11 @@ Route::get('/', function () {
 });
 
 Route::get('/prestamos/crear', [PrestamoController::class, 'create'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.create');
 
 Route::post('/prestamos', [PrestamoController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.store');
 
 Route::get('/calendario', [CalendarioController::class, 'index'])
