@@ -23,6 +23,7 @@ class PrestamoController extends Controller
             ->simplePaginate(10);
 
         $cancelables = [];
+        $aprobables = [];
 
         foreach ($prestamos as $prestamo) {
             $cancelables[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'cancelado');
