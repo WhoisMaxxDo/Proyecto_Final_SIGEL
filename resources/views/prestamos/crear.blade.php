@@ -10,6 +10,9 @@
     @if (session('mensaje'))
         <p>{{ session('mensaje') }}</p>
     @endif
+    @error('prestamo')
+        <p>{{ $message }}</p>
+    @enderror
 
     <form method="POST" action="{{ route('prestamos.store') }}">
         @csrf
