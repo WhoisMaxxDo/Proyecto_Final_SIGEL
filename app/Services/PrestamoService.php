@@ -27,7 +27,7 @@ class PrestamoService
     }
     public function validarCambioEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void 
     {
-        
+
         if (!$this->permiteTransicion($prestamo, $nuevoEstado)) {
             throw new DomainException('El cambio de estado no esta permitido.');
         }
@@ -43,6 +43,38 @@ class PrestamoService
             $this->validarCambioEstado($prestamo, 'cancelado', $actorId);
 
             $prestamo->estado = 'cancelado';
+            $prestamo->save();
+        });
+    }
+    public function aprobar(int $prestamoId, int $actorId): void
+    {
+        DB::transaction(function () use ($prestamoId, $actorId): void {
+            $equipoIds = DB::table('prestamo_detalle')
+                ->where('prestamo_id', $prestamoId)
+                ->orderBy('equipo_id')
+                ->pluck('equipo_id')
+                ->all();
+
+            if ($equipoIds === []) {
+                throw new DomainException('El prestamo no tiene equipos para aprobar.');
+            }
+
+            $equipos = $this->bloquearEquiposPrestables($equipoIds);
+            $prestamo = Prestamo::query()->lockForUpdate()->findOrFail($prestamoId);
+
+            $this->validarCambioEstado($prestamo, 'aprobado', $actorId);
+
+            $inicio = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_inicio'), 'America/Costa_Rica');
+            $fin = CarbonImmutable::parse($prestamo->getRawOriginal('fecha_fin'), 'America/Costa_Rica');
+
+            $this->validarDuracionPorCategoria($equipos, $inicio, $fin);
+
+            if ($this->existeTraslape($equipoIds, $inicio, $fin, $prestamoId)) {
+                throw new DomainException('Uno de los equipos ya esta reservado en ese horario.');
+            }
+
+            $prestamo->estado = 'aprobado';
+            $prestamo->aprobado_por = $actorId;
             $prestamo->save();
         });
     }
