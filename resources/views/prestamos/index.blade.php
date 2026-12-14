@@ -36,6 +36,12 @@
                     <td>{{ $prestamo->fecha_fin->format('d/m/Y H:i') }}</td>
                     <td>{{ $prestamo->estado }}</td>
                     <td>
+                        @if ($aprobables[$prestamo->id])
+                            <form method="POST" action="{{ route('prestamos.aprobar', ['prestamo' => $prestamo->id]) }}">
+                                @csrf
+                                <button type="submit">Aprobar</button>
+                            </form>
+                        @endif
                         @if ($cancelables[$prestamo->id])
                             <form method="POST" action="{{ route('prestamos.cancelar', ['prestamo' => $prestamo->id]) }}">
                                 @csrf
