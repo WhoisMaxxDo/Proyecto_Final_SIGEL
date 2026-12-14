@@ -6,6 +6,9 @@
 </head>
 <body>
     <h1>Préstamos</h1>
+    @if (session('mensaje'))
+    <p>{{ session('mensaje') }}</p>
+    @endif
     <a href="{{ route('prestamos.create') }}">Registrar préstamo</a>
 
     <table>
