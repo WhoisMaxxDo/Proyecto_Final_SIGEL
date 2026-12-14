@@ -66,13 +66,7 @@ class CalendarioService
     }
     public function equiposPrestables(): Collection
     {
-        return DB::table('equipos')
-            ->join('categorias', 'categorias.id', '=', 'equipos.categoria_id')
-            ->where('equipos.estado', 'disponible')
-            ->whereNull('equipos.eliminado_en')
-            ->whereNull('categorias.eliminado_en')
-            ->orderBy('equipos.nombre')
-            ->get(['equipos.id', 'equipos.nombre']);
+        return InventarioPrestamos::listar();
     }
     public function reservasActivasDeSemana(array $dias, array $equipoIds): Collection
     {
