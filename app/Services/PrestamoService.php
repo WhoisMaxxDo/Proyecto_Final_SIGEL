@@ -56,9 +56,7 @@ class PrestamoService
         DB::transaction(function () use ($prestamoId, $actorId): void {
             [$prestamo] = $this->revisarEquiposParaCambio($prestamoId, 'aprobado', $actorId);
 
-            $prestamo->estado = 'aprobado';
-            $prestamo->aprobado_por = $actorId;
-            $prestamo->save();
+            $this->guardarCambioDeEstado($prestamo, 'aprobado', $actorId);
         });
     }
 
@@ -80,8 +78,7 @@ class PrestamoService
                 throw new DomainException('Uno de los equipos sigue prestado y no lo han devuelto.');
             }
 
-            $prestamo->estado = 'entregado';
-            $prestamo->save();
+            $this->guardarCambioDeEstado($prestamo, 'entregado', $actorId);
         });
     }
     public function devolver(int $prestamoId, int $actorId): void
@@ -113,8 +110,7 @@ class PrestamoService
                 ->whereNull('fecha_devolucion')
                 ->update(['fecha_devolucion' => $fechaDevolucion]);
 
-            $prestamo->estado = 'devuelto';
-            $prestamo->save();
+            $this->guardarCambioDeEstado($prestamo, 'devuelto', $actorId);
         });
     }
     private function guardarCambioDeEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void
