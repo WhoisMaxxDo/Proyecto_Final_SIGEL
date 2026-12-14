@@ -9,9 +9,20 @@ use App\Services\PrestamoService;
 use Carbon\CarbonImmutable;
 use DomainException;
 use App\Models\User;
+use App\Models\Prestamo;
 
 class PrestamoController extends Controller
 {
+
+    public function index(): View
+    {
+        $prestamos = Prestamo::query()
+            ->with('usuario:id,name')
+            ->orderByDesc('id')
+            ->simplePaginate(10);
+
+        return view('prestamos.index', ['prestamos' => $prestamos]);
+    }
     public function create(): View
     {
         $usuarios = User::query()
