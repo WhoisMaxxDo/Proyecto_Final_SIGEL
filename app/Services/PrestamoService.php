@@ -32,6 +32,17 @@ class PrestamoService
             throw new DomainException('Quien registra el préstamo no puede aprobarlo.');
         }
     }
+    public function cancelar(int $prestamoId, int $actorId): void
+    {
+        DB::transaction(function () use ($prestamoId, $actorId): void {
+            $prestamo = Prestamo::query()->lockForUpdate()->findOrFail($prestamoId);
+
+            $this->validarCambioEstado($prestamo, 'cancelado', $actorId);
+
+            $prestamo->estado = 'cancelado';
+            $prestamo->save();
+        });
+    }
     public function existeTraslape(
         array $equipoIds,
         CarbonInterface $inicio,
