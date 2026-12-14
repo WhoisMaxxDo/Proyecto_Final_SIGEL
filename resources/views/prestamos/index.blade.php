@@ -48,6 +48,12 @@
                                 <button type="submit">Entregar</button>
                             </form>
                         @endif
+                        @if ($devolvibles[$prestamo->id])
+                            <form method="POST" action="{{ route('prestamos.devolver', ['prestamo' => $prestamo->id]) }}">
+                                @csrf
+                                <button type="submit">Devolver</button>
+                            </form>
+                        @endif
                         @if ($cancelables[$prestamo->id])
                             <form method="POST" action="{{ route('prestamos.cancelar', ['prestamo' => $prestamo->id]) }}">
                                 @csrf

@@ -25,6 +25,7 @@ class PrestamoController extends Controller
         $cancelables = [];
         $aprobables = [];
         $entregables = [];
+        $devolvibles = [];
 
         foreach ($prestamos as $prestamo) {
             $cancelables[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'cancelado');
@@ -33,6 +34,7 @@ class PrestamoController extends Controller
                 (int) $request->user()->id
             );
             $entregables[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'entregado');
+            $devolvibles[$prestamo->id] = $servicio->permiteTransicion($prestamo, 'devuelto');
         }
 
         return view('prestamos.index', [
@@ -40,6 +42,7 @@ class PrestamoController extends Controller
             'cancelables' => $cancelables,
             'aprobables' => $aprobables,
             'entregables' => $entregables,
+            'devolvibles' => $devolvibles,
         ]);
     }
     public function create(): View
