@@ -9,17 +9,43 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/prestamos', [PrestamoController::class, 'index'])
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.index');
+
 Route::get('/prestamos/crear', [PrestamoController::class, 'create'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.create');
 
 Route::post('/prestamos', [PrestamoController::class, 'store'])
-    ->middleware('auth')
+    ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.store');
 
 Route::get('/calendario', [CalendarioController::class, 'index'])
     ->middleware('auth')
     ->name('calendario.index');
+
+Route::post('/prestamos/{prestamo}/cancelar', [PrestamoController::class, 'cancelar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.cancelar');
+
+Route::post('/prestamos/{prestamo}/aprobar', [PrestamoController::class, 'aprobar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.aprobar');
+
+
+
+Route::post('/prestamos/{prestamo}/entregar', [PrestamoController::class, 'entregar'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.entregar');
+
+Route::post('/prestamos/{prestamo}/devolver', [PrestamoController::class, 'devolver'])
+    ->whereNumber('prestamo')
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.devolver');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');

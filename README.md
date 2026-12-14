@@ -45,7 +45,34 @@ Abrir `http://127.0.0.1:8000` en el navegador. Estos pasos usan SQLite solo para
 
 Para desarrollar el sistema vamos a usar MySQL. Cada uno podrá probar en local y vamos a usar una base en línea con datos de prueba cuando tengamos que probar juntos. El archivo `.env` se queda en la computadora de cada uno; al repositorio subimos `.env.example`, sin credenciales reales.
 
-Cuando la aplicación esté lista, aquí vamos a agregar los pasos de MySQL, las cuentas de prueba por rol y cómo ejecutar la tarea programada y la cola de trabajos.
+## Tarea programada y cola
+
+Todos los días a las 8:00 a. m. de Costa Rica se manda a la cola un trabajo
+que cuenta los préstamos entregados que ya pasaron su fecha de devolución.
+El resultado se escribe en `storage/logs/laravel.log`.
+
+Primero hay que tener la base de datos configurada y las migraciones aplicadas.
+Para correrlo en local, abrir dos terminales en la carpeta del proyecto.
+
+En la primera, arrancar la tarea programada:
+
+```bash
+php artisan schedule:work
+```
+
+En la segunda, arrancar el trabajador de la cola:
+
+```bash
+php artisan queue:work database
+```
+
+Para revisar que la tarea esté registrada:
+
+```bash
+php artisan schedule:list
+```
+
+Si la lista muestra `14:00` en UTC, corresponde a las `08:00` de Costa Rica.
 
 ## Reparto
 

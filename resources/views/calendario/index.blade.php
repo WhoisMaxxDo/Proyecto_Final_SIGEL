@@ -6,12 +6,20 @@
 </head>
 <body>
     <h1>Calendario de disponibilidad</h1>
+    <form method="GET" action="{{ route('calendario.index') }}">
+        <input type="hidden" name="semana" value="{{ $dias[0]->toDateString() }}">
+
+        <label for="buscar">Nombre del equipo</label>
+        <input type="text" id="buscar" name="buscar" value="{{ $buscar }}" maxlength="150">
+
+        <button type="submit">Buscar</button>
+    </form>
     <nav aria-label="Navegación del calendario">
-        <a href="{{ route('calendario.index', ['semana' => $semanaAnterior]) }}">
+        <a href="{{ route('calendario.index', ['semana' => $semanaAnterior, 'buscar' => $buscar]) }}">
             Semana anterior
         </a>
 
-        <a href="{{ route('calendario.index', ['semana' => $semanaSiguiente]) }}">
+        <a href="{{ route('calendario.index', ['semana' => $semanaSiguiente, 'buscar' => $buscar]) }}">
             Semana siguiente
         </a>
     </nav>
