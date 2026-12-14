@@ -64,10 +64,11 @@ class CalendarioService
 
         return $filas;
     }
-    public function equiposPrestables(): Collection
+    public function equiposPrestables(?string $buscar = null): Collection
     {
-        return InventarioPrestamos::listar();
+        return InventarioPrestamos::listar($buscar);
     }
+
     public function reservasActivasDeSemana(array $dias, array $equipoIds): Collection
     {
         $inicioSemana = $dias[0]->startOfDay();
@@ -98,9 +99,9 @@ class CalendarioService
 
         return $reservasPorEquipo;
     }
-    public function filasDeSemana(array $dias): array
+    public function filasDeSemana(array $dias, ?string $buscar = null): array
     {
-        $equipos = $this->equiposPrestables();
+        $equipos = $this->equiposPrestables($buscar);
 
         if ($equipos->isEmpty()) {
             return [];
