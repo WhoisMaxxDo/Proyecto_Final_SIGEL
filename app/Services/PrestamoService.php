@@ -6,6 +6,7 @@ use App\Models\Prestamo;
 use DomainException;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Collection;
 
 class PrestamoService
 {
@@ -48,5 +49,27 @@ class PrestamoService
         }
 
         return $consulta->lockForUpdate()->first(['prestamos.id']) !== null;
+    }
+    private function bloquearEquiposPrestables(array $equipoIds): Collection
+    {
+        if ($equipoIds === []) {
+            throw new DomainException('Seleccioná al menos un equipo.');
+        }
+
+        $equipos = DB::table('equipos')
+            ->join('categorias', 'categorias.id', '=', 'equipos.categoria_id')
+            ->whereIn('equipos.id', $equipoIds)
+            ->where('equipos.estado', 'disponible')
+            ->whereNull('equipos.eliminado_en')
+            ->whereNull('categorias.eliminado_en')
+            ->orderBy('equipos.id')
+            ->lockForUpdate()
+            ->get(['equipos.id', 'categorias.dias_max_prestamo']);
+
+        if ($equipos->count() !== count($equipoIds)) {
+            throw new DomainException('Uno de los equipos seleccionados no se puede prestar.');
+        }
+
+        return $equipos;
     }
 }
