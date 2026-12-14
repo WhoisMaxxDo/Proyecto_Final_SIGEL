@@ -72,4 +72,19 @@ class PrestamoService
 
         return $equipos;
     }
+    private function validarDuracionPorCategoria(
+        Collection $equipos,
+        CarbonInterface $inicio,
+        CarbonInterface $fin
+    ): void {
+        $duracionEnSegundos = $fin->getTimestamp() - $inicio->getTimestamp();
+
+        foreach ($equipos as $equipo) {
+            $maximoEnSegundos = (int) $equipo->dias_max_prestamo * 86400;
+
+            if ($duracionEnSegundos > $maximoEnSegundos) {
+                throw new DomainException('La duración supera el límite de una categoría.');
+            }
+        }
+    }
 }
