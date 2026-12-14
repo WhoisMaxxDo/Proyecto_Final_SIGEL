@@ -48,8 +48,7 @@ class PrestamoService
 
             $this->validarCambioEstado($prestamo, 'cancelado', $actorId);
 
-            $prestamo->estado = 'cancelado';
-            $prestamo->save();
+            $this->guardarCambioDeEstado($prestamo, 'cancelado', $actorId);
         });
     }
     public function aprobar(int $prestamoId, int $actorId): void
@@ -117,6 +116,29 @@ class PrestamoService
             $prestamo->estado = 'devuelto';
             $prestamo->save();
         });
+    }
+    private function guardarCambioDeEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void
+    {
+        $estadoAnterior = $prestamo->estado;
+
+        $prestamo->estado = $nuevoEstado;
+
+        if ($nuevoEstado === 'aprobado') {
+            $prestamo->aprobado_por = $actorId;
+        }
+
+        $prestamo->save();
+
+        event(new PrestamoCambiado(
+            $prestamo->id,
+            $actorId,
+            'cambiar_estado',
+            ['estado' => $estadoAnterior],
+            [
+                'estado' => $prestamo->estado,
+                'aprobado_por' => $prestamo->aprobado_por,
+            ]
+        ));
     }
     private function revisarEquiposParaCambio(int $prestamoId, string $nuevoEstado, int $actorId): array
     {
