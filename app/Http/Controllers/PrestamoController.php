@@ -8,13 +8,19 @@ use Illuminate\Http\RedirectResponse;
 use App\Services\PrestamoService;
 use Carbon\CarbonImmutable;
 use DomainException;
+use App\Models\User;
 
 class PrestamoController extends Controller
 {
     public function create(): View
     {
-        return view('prestamos.crear');
+        $usuarios = User::query()
+            ->orderBy('name')
+            ->get(['id', 'name']);
+
+        return view('prestamos.crear', ['usuarios' => $usuarios]);
     }
+
     public function store(
         RegistrarPrestamoRequest $request,
         PrestamoService $prestamos
