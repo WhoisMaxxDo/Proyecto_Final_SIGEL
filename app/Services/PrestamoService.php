@@ -8,6 +8,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Collection;
 use Carbon\CarbonImmutable;
+use App\Events\PrestamoCambiado;
 
 class PrestamoService
 {
@@ -254,7 +255,19 @@ class PrestamoService
             }
 
             DB::table('prestamo_detalle')->insert($detalles);
-
+            event(new PrestamoCambiado(
+                $prestamo->id,
+                $operadorId,
+                'crear',
+                null,
+                [
+                    'estado' => $prestamo->estado,
+                    'usuario_id' => $usuarioId,
+                    'equipos' => $equipoIds,
+                    'fecha_inicio' => $inicio->toDateTimeString(),
+                    'fecha_fin' => $fin->toDateTimeString(),
+                ]
+            ));
             return $prestamo;
         });
     }
