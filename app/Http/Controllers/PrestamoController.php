@@ -54,7 +54,7 @@ class PrestamoController extends Controller
         }
 
         return redirect()
-            ->route('prestamos.create')
-            ->with('mensaje', 'Se registró el préstamo #' . $prestamo->id . '.');
+            ->route('prestamos.index')
+            ->with('mensaje', 'Se registrp el prestamo #' . $prestamo->id . '.');
     }
 }
