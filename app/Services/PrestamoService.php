@@ -61,7 +61,7 @@ class PrestamoService
             $prestamo->save();
         });
     }
-    
+
     public function entregar(int $prestamoId, int $actorId): void
     {
         DB::transaction(function () use ($prestamoId, $actorId): void {
@@ -81,6 +81,39 @@ class PrestamoService
             }
 
             $prestamo->estado = 'entregado';
+            $prestamo->save();
+        });
+    }
+    public function devolver(int $prestamoId, int $actorId): void
+    {
+        DB::transaction(function () use ($prestamoId, $actorId): void {
+            $equipoIds = DB::table('prestamo_detalle')
+                ->where('prestamo_id', $prestamoId)
+                ->pluck('equipo_id')
+                ->all();
+
+            if ($equipoIds === []) {
+                throw new DomainException('El prestamo no tiene equipos para devolver.');
+            }
+
+            DB::table('equipos')
+                ->whereIn('id', $equipoIds)
+                ->orderBy('id')
+                ->lockForUpdate()
+                ->get(['id']);
+
+            $prestamo = Prestamo::query()->lockForUpdate()->findOrFail($prestamoId);
+
+            $this->validarCambioEstado($prestamo, 'devuelto', $actorId);
+
+            $fechaDevolucion = CarbonImmutable::now('America/Costa_Rica')->toDateTimeString();
+
+            DB::table('prestamo_detalle')
+                ->where('prestamo_id', $prestamoId)
+                ->whereNull('fecha_devolucion')
+                ->update(['fecha_devolucion' => $fechaDevolucion]);
+
+            $prestamo->estado = 'devuelto';
             $prestamo->save();
         });
     }
