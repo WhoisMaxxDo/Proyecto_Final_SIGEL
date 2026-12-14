@@ -11,6 +11,7 @@ use DomainException;
 use App\Models\User;
 use App\Models\Prestamo;
 use Illuminate\Http\Request;
+use App\Services\InventarioPrestamos;
 
 class PrestamoController extends Controller
 {
@@ -51,7 +52,10 @@ class PrestamoController extends Controller
             ->orderBy('name')
             ->get(['id', 'name']);
 
-        return view('prestamos.crear', ['usuarios' => $usuarios]);
+        return view('prestamos.crear', [
+            'usuarios' => $usuarios,
+            'equipos' => InventarioPrestamos::listar(),
+        ]);
     }
 
     public function store(
