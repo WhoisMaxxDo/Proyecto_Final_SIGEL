@@ -28,6 +28,7 @@ class VerCalendarioRequest extends FormRequest
     {
         return [
             'semana' => ['nullable', 'date_format:Y-m-d'],
+            'buscar' => ['nullable', 'string', 'max:150'],
         ];
     }
 }
