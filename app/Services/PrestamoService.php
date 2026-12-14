@@ -61,6 +61,29 @@ class PrestamoService
             $prestamo->save();
         });
     }
+    
+    public function entregar(int $prestamoId, int $actorId): void
+    {
+        DB::transaction(function () use ($prestamoId, $actorId): void {
+            [$prestamo, $equipoIds] = $this->revisarEquiposParaCambio($prestamoId, 'entregado', $actorId);
+
+            $equipoSinDevolver = DB::table('prestamo_detalle')
+                ->join('prestamos', 'prestamos.id', '=', 'prestamo_detalle.prestamo_id')
+                ->whereIn('prestamo_detalle.equipo_id', $equipoIds)
+                ->where('prestamos.id', '<>', $prestamoId)
+                ->where('prestamos.estado', 'entregado')
+                ->whereNull('prestamo_detalle.fecha_devolucion')
+                ->lockForUpdate()
+                ->first(['prestamo_detalle.equipo_id']);
+
+            if ($equipoSinDevolver !== null) {
+                throw new DomainException('Uno de los equipos sigue prestado y no lo han devuelto.');
+            }
+
+            $prestamo->estado = 'entregado';
+            $prestamo->save();
+        });
+    }
     private function revisarEquiposParaCambio(int $prestamoId, string $nuevoEstado, int $actorId): array
     {
         $equipoIds = DB::table('prestamo_detalle')
