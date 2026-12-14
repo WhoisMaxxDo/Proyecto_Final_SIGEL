@@ -51,7 +51,7 @@ class PrestamoController extends Controller
                 ->route('prestamos.create')
                 ->withInput($datos)
                 ->withErrors(['prestamo' => $error->getMessage()]);
-        }
+    
 
         return redirect()
             ->route('prestamos.index')
