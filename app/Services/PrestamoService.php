@@ -11,7 +11,7 @@ use Carbon\CarbonImmutable;
 
 class PrestamoService
 {
-    public function validarCambioEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void 
+    public function permiteTransicion(Prestamo $prestamo, string $nuevoEstado): bool
     {
         $transiciones = [
             'solicitado' => ['aprobado', 'cancelado'],
@@ -23,11 +23,14 @@ class PrestamoService
 
         $estadosPermitidos = $transiciones[$prestamo->estado] ?? [];
 
-        if (!in_array($nuevoEstado, $estadosPermitidos, true))
-            {
-                throw new DomainException('El cambio de estado no está permitido.');
-                
-            }
+        return in_array($nuevoEstado, $estadosPermitidos, true);
+    }
+    public function validarCambioEstado(Prestamo $prestamo, string $nuevoEstado, int $actorId): void 
+    {
+        
+        if (!$this->permiteTransicion($prestamo, $nuevoEstado)) {
+            throw new DomainException('El cambio de estado no esta permitido.');
+        }
         if ($nuevoEstado === 'aprobado' && (int) $prestamo->operador_id === $actorId) {
             throw new DomainException('Quien registra el préstamo no puede aprobarlo.');
         }
