@@ -13,7 +13,7 @@
     @error('prestamo')
         <p>{{ $message }}</p>
     @enderror
-    @endif
+
     <a href="{{ route('prestamos.create') }}">Registrar préstamo</a>
 
     <table>
