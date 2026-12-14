@@ -8,6 +8,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/prestamos', [PrestamoController::class, 'index'])
+    ->middleware(['auth', 'can:prestamos.registrar'])
+    ->name('prestamos.index');
+
 Route::get('/prestamos/crear', [PrestamoController::class, 'create'])
     ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.create');
