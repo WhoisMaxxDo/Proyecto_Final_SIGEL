@@ -19,10 +19,14 @@ class CalendarioController extends Controller
                 $fecha = CarbonImmutable::today('America/Costa_Rica');
             }
             $dias = $calendarioService->diasDeSemana($fecha);
+            $buscar = $datos['buscar'] ?? null;
+            $filas = $calendarioService->filasDeSemana($dias, $buscar);
             $lunes = $dias[0];
 
             return view('calendario.index', [
                 'dias' => $dias,
+                'filas' => $filas,
+                'buscar' => $buscar,
                 'semanaAnterior' => $lunes->subWeek()->toDateString(),
                 'semanaSiguiente' => $lunes->addWeek()->toDateString(),
             ]);
