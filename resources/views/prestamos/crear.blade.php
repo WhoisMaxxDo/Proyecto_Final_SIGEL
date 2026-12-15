@@ -1,21 +1,16 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Solicitar préstamo</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
-    <p><a href="{{ route('panel') }}">Volver al panel</a></p>
+@section('titulo', 'Solicitar préstamo')
+@section('pagina', 'pagina-formulario')
 
+@section('contenido')
     <h1>Solicitar préstamo</h1>
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
     @error('prestamo')
-        <p>{{ $message }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $message }}</p>
     @enderror
 
     <form method="POST" action="{{ route('prestamos.store') }}">
@@ -76,7 +71,6 @@
             @enderror
         </p>
 
-        <button type="submit">Verificar fechas</button>
+        <button type="submit">Registrar préstamo</button>
     </form>
-</body>
-</html>
+@endsection

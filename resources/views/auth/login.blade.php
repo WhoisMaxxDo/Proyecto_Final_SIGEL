@@ -1,18 +1,18 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Iniciar sesión</title>
-</head>
-<body>
+@extends('layouts.sigel')
+
+@section('titulo', 'Iniciar sesión')
+@section('pagina', 'pagina-acceso')
+
+@section('contenido')
     <h1>Iniciar sesión</h1>
+    <p class="descripcion">Ingresá con tu cuenta para usar el sistema de préstamos.</p>
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
     @if ($errors->any())
-        <p>{{ $errors->first() }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $errors->first() }}</p>
     @endif
 
     <form method="POST" action="{{ route('login') }}">
@@ -39,5 +39,4 @@
 
         <button type="submit">Ingresar</button>
     </form>
-</body>
-</html>
+@endsection

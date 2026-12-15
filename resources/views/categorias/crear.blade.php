@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Crear categoría</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Crear categoría')
+@section('pagina', 'pagina-formulario')
+
+@section('contenido')
     <h1>Crear categoría</h1>
 
     <p><a href="{{ route('categorias.index') }}">Volver al listado</a></p>
@@ -18,5 +15,4 @@
 
         <button type="submit">Guardar</button>
     </form>
-</body>
-</html>
+@endsection

@@ -1,26 +1,22 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Equipos</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Equipos')
+
+@section('contenido')
     <h1>Equipos</h1>
 
     <p><a href="{{ route('panel') }}">Volver al panel</a></p>
 
     @can('administrar')
-        <p><a href="{{ route('equipos.create') }}">Nuevo equipo</a></p>
+        <p><a class="boton" href="{{ route('equipos.create') }}">Nuevo equipo</a></p>
     @endcan
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
     @if ($errors->any())
-        <p>{{ $errors->first() }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $errors->first() }}</p>
     @endif
 
     <form method="GET" action="{{ route('equipos.index') }}">
@@ -30,7 +26,7 @@
         <a href="{{ route('equipos.index') }}">Limpiar</a>
     </form>
 
-    <form method="POST" action="{{ route('equipos.preferencia') }}">
+    <form class="preferencia" method="POST" action="{{ route('equipos.preferencia') }}">
         @csrf
         <label for="por_pagina">Registros por página</label>
         <select id="por_pagina" name="por_pagina">
@@ -56,7 +52,7 @@
 
     <p>Registros encontrados: {{ $equipos->total() }}</p>
 
-    <table>
+    <x-tabla etiqueta="Inventario de equipos">
         <caption>Inventario de equipos</caption>
         <thead>
             <tr>
@@ -73,7 +69,7 @@
                     <td>{{ $equipo->codigo }}</td>
                     <td>{{ $equipo->nombre }}</td>
                     <td>{{ $equipo->categoria?->nombre }}</td>
-                    <td>{{ $equipo->estado }}</td>
+                    <td><span class="estado estado-{{ $equipo->estado }}">{{ $equipo->estado }}</span></td>
                     <td>
                         <a href="{{ route('equipos.show', $equipo->id) }}">Ver</a>
                         @can('administrar')
@@ -82,7 +78,7 @@
                                 @csrf
                                 @method('DELETE')
                                 <input type="hidden" name="version" value="{{ $equipo->version }}">
-                                <button type="submit" onclick="return confirm('¿Eliminar este equipo?')">Eliminar</button>
+                                <button class="boton-peligro" type="submit" onclick="return confirm('¿Eliminar este equipo?')">Eliminar</button>
                             </form>
                         @endcan
                     </td>
@@ -93,7 +89,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
     <nav aria-label="Paginación de equipos">
         @if ($equipos->onFirstPage())
@@ -110,5 +106,4 @@
             <span>Siguiente</span>
         @endif
     </nav>
-</body>
-</html>
+@endsection

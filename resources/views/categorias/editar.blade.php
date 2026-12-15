@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Editar categoría</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Editar categoría')
+@section('pagina', 'pagina-formulario')
+
+@section('contenido')
     <h1>Editar categoría</h1>
 
     <p><a href="{{ route('categorias.index') }}">Volver al listado</a></p>
@@ -19,5 +16,4 @@
 
         <button type="submit">Guardar cambios</button>
     </form>
-</body>
-</html>
+@endsection

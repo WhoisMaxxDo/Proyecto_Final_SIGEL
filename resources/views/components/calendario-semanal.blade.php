@@ -1,6 +1,6 @@
 @props(['dias'])
 
-<table>
+<x-tabla etiqueta="Disponibilidad semanal por equipo" clase="tabla-calendario">
     <caption>Disponibilidad semanal</caption>
 
     <thead>
@@ -20,4 +20,4 @@
     <tbody>
         {{ $slot }}
     </tbody>
-</table>
+</x-tabla>

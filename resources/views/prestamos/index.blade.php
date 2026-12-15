@@ -1,26 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Préstamos</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
-    <p><a href="{{ route('panel') }}">Volver al panel</a></p>
+@section('titulo', 'Préstamos')
 
+@section('contenido')
     <h1>Préstamos</h1>
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
     @error('prestamo')
-        <p>{{ $message }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $message }}</p>
     @enderror
 
-    <a href="{{ route('prestamos.create') }}">Registrar préstamo</a>
+    <a class="boton" href="{{ route('prestamos.create') }}">Registrar préstamo</a>
 
-    <table>
+    <x-tabla etiqueta="Listado de préstamos">
         <thead>
             <tr>
                 <th>Número</th>
@@ -38,7 +32,7 @@
                     <td>{{ $prestamo->usuario?->name ?? 'Usuario no disponible' }}</td>
                     <td>{{ $prestamo->fecha_inicio->format('d/m/Y H:i') }}</td>
                     <td>{{ $prestamo->fecha_fin->format('d/m/Y H:i') }}</td>
-                    <td>{{ $prestamo->estado }}</td>
+                    <td><span class="estado estado-{{ $prestamo->estado }}">{{ $prestamo->estado }}</span></td>
                     <td>
                         @if ($aprobables[$prestamo->id])
                             <form method="POST" action="{{ route('prestamos.aprobar', ['prestamo' => $prestamo->id]) }}">
@@ -61,7 +55,7 @@
                         @if ($cancelables[$prestamo->id])
                             <form method="POST" action="{{ route('prestamos.cancelar', ['prestamo' => $prestamo->id]) }}">
                                 @csrf
-                                <button type="submit">Cancelar</button>
+                                <button class="boton-peligro" type="submit">Cancelar</button>
                             </form>
                         @endif
                     </td>
@@ -72,8 +66,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
-    {{ $prestamos->links() }}
-</body>
-</html>
+    {{ $prestamos->links('components.paginacion-simple') }}
+@endsection

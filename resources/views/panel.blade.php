@@ -1,22 +1,14 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Panel | SIGEL</title>
-</head>
-<body>
-    <header>
-        <h1>SIGEL</h1>
-        <p>Gestión de préstamos de equipos de laboratorio</p>
-    </header>
+@extends('layouts.sigel')
 
-    <main>
-        <h2>Bienvenido {{ $usuario->name }}</h2>
+@section('titulo', 'Panel principal')
 
-        <p>Rol: {{ $usuario->rol->nombre }}</p>
+@section('contenido')
+    <p class="sobre-titulo">Panel principal</p>
+    <h1>Bienvenido, {{ $usuario->name }}</h1>
+    <p class="descripcion">Elegí una sección para continuar. <span class="estado">{{ $usuario->rol->nombre }}</span></p>
 
         <nav aria-label="Navegación principal">
-            <ul>
+            <ul class="menu-modulos">
                 @can('administrar')
                     @if (Route::has('categorias.index'))
                         <li><a href="{{ route('categorias.index') }}">Gestionar categorías</a></li>
@@ -41,7 +33,4 @@
             </ul>
         </nav>
 
-        <x-cerrar-sesion />
-    </main>
-</body>
-</html>
+@endsection

@@ -1,24 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Categorías</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Categorías')
+
+@section('contenido')
     <h1>Categorías</h1>
 
     <p><a href="{{ route('panel') }}">Volver al panel</a></p>
 
-    <p><a href="{{ route('categorias.create') }}">Crear categoría</a></p>
+    <p><a class="boton" href="{{ route('categorias.create') }}">Crear categoría</a></p>
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
     @if ($errors->any())
-        <p>{{ $errors->first() }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $errors->first() }}</p>
     @endif
 
     <form method="GET" action="{{ route('categorias.index') }}">
@@ -28,7 +24,7 @@
         <a href="{{ route('categorias.index') }}">Limpiar</a>
     </form>
 
-    <form method="POST" action="{{ route('categorias.preferencia') }}">
+    <form class="preferencia" method="POST" action="{{ route('categorias.preferencia') }}">
         @csrf
         <label for="por_pagina">Registros por página</label>
         <select id="por_pagina" name="por_pagina">
@@ -41,7 +37,7 @@
 
     <p>Registros encontrados: {{ $categorias->total() }}</p>
 
-    <table>
+    <x-tabla etiqueta="Categorías registradas">
         <caption>Categorías registradas</caption>
         <thead>
             <tr>
@@ -60,7 +56,7 @@
                         <form method="POST" action="{{ route('categorias.destroy', $categoria->id) }}">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" onclick="return confirm('¿Eliminar esta categoría?')">Eliminar</button>
+                            <button class="boton-peligro" type="submit" onclick="return confirm('¿Eliminar esta categoría?')">Eliminar</button>
                         </form>
                     </td>
                 </tr>
@@ -70,7 +66,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
     <nav aria-label="Paginación de categorías">
         @if ($categorias->onFirstPage())
@@ -87,5 +83,4 @@
             <span>Siguiente</span>
         @endif
     </nav>
-</body>
-</html>
+@endsection

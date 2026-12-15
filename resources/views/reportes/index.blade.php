@@ -1,17 +1,13 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Reportes | SIGEL</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Reportes')
+
+@section('contenido')
     <h1>Reportes</h1>
 
     <p><a href="{{ route('panel') }}">Volver al panel</a></p>
 
-    <ul>
+    <ul class="menu-reportes">
         <li>
             <a href="{{ route('reportes.prestados') }}">Equipos más prestados</a>:
             préstamos entregados o devueltos cuya fecha de inicio pertenece al rango seleccionado.
@@ -25,5 +21,4 @@
             préstamos no cancelados en el rango, agrupados por la persona que recibe y el equipo.
         </li>
     </ul>
-</body>
-</html>
+@endsection

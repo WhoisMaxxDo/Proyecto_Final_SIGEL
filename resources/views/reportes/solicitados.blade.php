@@ -1,19 +1,15 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Equipos más solicitados | SIGEL</title>
-    @include('reportes._impresion')
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Equipos más solicitados')
+@section('pagina', 'pagina-reporte')
+
+@section('contenido')
     <h1>Equipos más solicitados</h1>
 
     <p class="no-imprimir"><a href="{{ route('panel') }}">Volver al panel</a> | <a href="{{ route('reportes.index') }}">Reportes</a></p>
 
     @if ($errors->any())
-        <p class="no-imprimir">{{ $errors->first() }}</p>
+        <p class="aviso aviso-error no-imprimir" role="alert">{{ $errors->first() }}</p>
     @endif
 
     <form method="GET" action="{{ route('reportes.solicitados') }}">
@@ -46,7 +42,7 @@
     <h2>Del {{ $rango['desde'] }} al {{ $rango['hasta'] }}</h2>
     <p>Generado el {{ $generado }}</p>
 
-    <table>
+    <x-tabla etiqueta="Resultados de equipos más solicitados">
         <thead>
             <tr>
                 <th scope="col">Código</th>
@@ -73,8 +69,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
     @include('reportes._paginacion')
-</body>
-</html>
+@endsection

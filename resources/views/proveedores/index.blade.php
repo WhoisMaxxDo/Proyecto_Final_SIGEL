@@ -1,18 +1,16 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Proveedores</title>
-</head>
-<body>
+@extends('layouts.sigel')
+
+@section('titulo', 'Proveedores')
+
+@section('contenido')
     <h1>Proveedores</h1>
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
-    <a href="{{ route('proveedores.create') }}">Agregar proveedor</a>
+    <a class="boton" href="{{ route('proveedores.create') }}">Agregar proveedor</a>
 
-    <table>
+    <x-tabla etiqueta="Listado de proveedores">
         <thead>
             <tr>
                 <th>Nombre</th>
@@ -36,7 +34,7 @@
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit">Eliminar</button>
+                            <button class="boton-peligro" type="submit">Eliminar</button>
                         </form>
                     </td>
                 </tr>
@@ -46,8 +44,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
-    {{ $proveedores->links() }}
-</body>
-</html>
+    {{ $proveedores->links('components.paginacion-simple') }}
+@endsection

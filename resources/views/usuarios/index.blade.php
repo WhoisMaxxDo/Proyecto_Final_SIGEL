@@ -1,24 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Usuarios</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Usuarios')
+
+@section('contenido')
     <h1>Usuarios</h1>
 
     <p><a href="{{ route('panel') }}">Volver al panel</a></p>
 
-    <p><a href="{{ route('usuarios.create') }}">Nuevo usuario</a></p>
+    <p><a class="boton" href="{{ route('usuarios.create') }}">Nuevo usuario</a></p>
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
     @if ($errors->any())
-        <p>{{ $errors->first() }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $errors->first() }}</p>
     @endif
 
     <form method="GET" action="{{ route('usuarios.index') }}">
@@ -28,7 +24,7 @@
         <a href="{{ route('usuarios.index') }}">Limpiar</a>
     </form>
 
-    <form method="POST" action="{{ route('usuarios.preferencia') }}">
+    <form class="preferencia" method="POST" action="{{ route('usuarios.preferencia') }}">
         @csrf
         <label for="por_pagina">Registros por página</label>
         <select id="por_pagina" name="por_pagina">
@@ -41,7 +37,7 @@
 
     <p>Registros encontrados: {{ $usuarios->total() }}</p>
 
-    <table>
+    <x-tabla etiqueta="Usuarios registrados">
         <caption>Usuarios registrados</caption>
         <thead>
             <tr>
@@ -58,14 +54,14 @@
                     <td>{{ $usuario->name }}</td>
                     <td>{{ $usuario->email }}</td>
                     <td>{{ $usuario->rol->nombre }}</td>
-                    <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
+                    <td><span class="estado {{ $usuario->activo ? 'estado-activo' : 'estado-inactivo' }}">{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</span></td>
                     <td>
                         <a href="{{ route('usuarios.edit', $usuario->id) }}">Editar</a>
                         @if ($usuario->id !== auth()->id())
                             <form method="POST" action="{{ route('usuarios.destroy', $usuario->id) }}">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+                                <button class="boton-peligro" type="submit" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
                             </form>
                         @endif
                     </td>
@@ -76,7 +72,7 @@
                 </tr>
             @endforelse
         </tbody>
-    </table>
+    </x-tabla>
 
     <nav aria-label="Paginación">
         @if ($usuarios->onFirstPage())
@@ -93,5 +89,4 @@
             <span>Siguiente</span>
         @endif
     </nav>
-</body>
-</html>
+@endsection

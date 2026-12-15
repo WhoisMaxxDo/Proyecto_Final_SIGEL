@@ -1,18 +1,15 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Crear equipo</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Crear equipo')
+@section('pagina', 'pagina-formulario')
+
+@section('contenido')
     <h1>Crear equipo</h1>
 
     <p><a href="{{ route('equipos.index') }}">Volver al listado</a></p>
 
     @error('general')
-        <p>{{ $message }}</p>
+        <p class="aviso aviso-error" role="alert">{{ $message }}</p>
     @enderror
 
     <form method="POST" action="{{ route('equipos.store') }}">
@@ -22,5 +19,4 @@
 
         <button type="submit">Guardar</button>
     </form>
-</body>
-</html>
+@endsection

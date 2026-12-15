@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>{{ $equipo->nombre }}</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo')
+    {{ $equipo->nombre }}
+@endsection
+
+@section('contenido')
     <h1>{{ $equipo->nombre }}</h1>
 
     <p><a href="{{ route('equipos.index') }}">Volver a equipos</a></p>
@@ -19,14 +17,14 @@
         <dd>{{ $equipo->categoria?->nombre }}</dd>
 
         <dt>Estado</dt>
-        <dd>{{ $equipo->estado }}</dd>
+        <dd><span class="estado estado-{{ $equipo->estado }}">{{ $equipo->estado }}</span></dd>
     </dl>
 
     @if (session('mensaje'))
-        <p>{{ session('mensaje') }}</p>
+        <p class="aviso" role="status">{{ session('mensaje') }}</p>
     @endif
 
-    <section aria-labelledby="titulo-imagenes">
+    <section class="galeria" aria-labelledby="titulo-imagenes">
         <h2 id="titulo-imagenes">Imágenes</h2>
 
         @forelse ($imagenes as $imagen)
@@ -52,5 +50,4 @@
             <button type="submit">Subir imagen</button>
         </form>
     @endcan
-</body>
-</html>
+@endsection

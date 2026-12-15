@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Nuevo usuario</title>
-</head>
-<body>
-    <x-cerrar-sesion />
+@extends('layouts.sigel')
 
+@section('titulo', 'Nuevo usuario')
+@section('pagina', 'pagina-formulario')
+
+@section('contenido')
     <h1>Nuevo usuario</h1>
 
     <p><a href="{{ route('usuarios.index') }}">Volver al listado</a></p>
@@ -18,5 +15,4 @@
 
         <button type="submit">Guardar</button>
     </form>
-</body>
-</html>
+@endsection
