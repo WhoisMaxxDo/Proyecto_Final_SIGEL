@@ -5,6 +5,8 @@
     <title>Calendario de disponibilidad</title>
 </head>
 <body>
+    <x-cerrar-sesion />
+
     <h1>Calendario de disponibilidad</h1>
     <form method="GET" action="{{ route('calendario.index') }}">
         <input type="hidden" name="semana" value="{{ $dias[0]->toDateString() }}">

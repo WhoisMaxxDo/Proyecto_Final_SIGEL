@@ -5,6 +5,8 @@
     <title>Solicitar préstamo</title>
 </head>
 <body>
+    <x-cerrar-sesion />
+
     <h1>Solicitar préstamo</h1>
 
     @if (session('mensaje'))

@@ -5,6 +5,8 @@
     <title>Préstamos</title>
 </head>
 <body>
+    <x-cerrar-sesion />
+
     <h1>Préstamos</h1>
     @if (session('mensaje'))
         <p>{{ session('mensaje') }}</p>
