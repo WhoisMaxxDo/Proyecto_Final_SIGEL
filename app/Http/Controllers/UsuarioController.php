@@ -11,6 +11,7 @@ use App\Services\UsuarioService;
 use App\Support\PreferenciaPaginacion;
 use DomainException;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class UsuarioController extends Controller
@@ -89,5 +90,20 @@ class UsuarioController extends Controller
         return redirect()
             ->route('usuarios.index')
             ->with('mensaje', 'Se actualizo el usuario '.$registro->name.'.');
+    }
+
+    public function destroy(Request $request, int $usuario): RedirectResponse
+    {
+        try {
+            $this->usuarioService->eliminar($usuario, (int) $request->user()->id);
+        } catch (DomainException $error) {
+            return redirect()
+                ->route('usuarios.index')
+                ->withErrors(['general' => $error->getMessage()]);
+        }
+
+        return redirect()
+            ->route('usuarios.index')
+            ->with('mensaje', 'Usuario eliminado correctamente.');
     }
 }

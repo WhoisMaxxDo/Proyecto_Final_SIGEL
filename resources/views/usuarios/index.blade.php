@@ -59,7 +59,16 @@
                     <td>{{ $usuario->email }}</td>
                     <td>{{ $usuario->rol->nombre }}</td>
                     <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
-                    <td><a href="{{ route('usuarios.edit', $usuario->id) }}">Editar</a></td>
+                    <td>
+                        <a href="{{ route('usuarios.edit', $usuario->id) }}">Editar</a>
+                        @if ($usuario->id !== auth()->id())
+                            <form method="POST" action="{{ route('usuarios.destroy', $usuario->id) }}">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('¿Eliminar este usuario?')">Eliminar</button>
+                            </form>
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr>

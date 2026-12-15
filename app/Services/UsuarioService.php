@@ -6,6 +6,7 @@ use App\Models\Rol;
 use App\Models\User;
 use DomainException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\DB;
 
 class UsuarioService
 {
@@ -63,6 +64,24 @@ class UsuarioService
         $usuario->save();
 
         return $usuario;
+    }
+
+    public function eliminar(int $id, int $actorId): void
+    {
+        if ($id === $actorId) {
+            throw new DomainException('No puede eliminar su propia cuenta.');
+        }
+
+        DB::transaction(function () use ($id): void {
+            $usuario = User::whereNull('eliminado_en')
+                ->lockForUpdate()
+                ->findOrFail($id);
+
+            $usuario->activo = false;
+            $usuario->eliminado_en = now();
+            $usuario->remember_token = null;
+            $usuario->save();
+        });
     }
 
     public function crear(array $datos): User

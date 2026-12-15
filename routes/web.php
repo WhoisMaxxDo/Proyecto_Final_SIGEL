@@ -86,6 +86,11 @@ Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])
     ->middleware(['auth', 'can:administrar'])
     ->name('usuarios.update');
 
+Route::delete('/usuarios/{usuario}', [UsuarioController::class, 'destroy'])
+    ->whereNumber('usuario')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.destroy');
+
 Route::post('/usuarios/preferencia', [UsuarioController::class, 'guardarPreferencia'])
     ->middleware(['auth', 'can:administrar'])
     ->name('usuarios.preferencia');
