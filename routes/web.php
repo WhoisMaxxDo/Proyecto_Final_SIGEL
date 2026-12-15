@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CalendarioController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\EquipoController;
+use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\UsuarioController;
@@ -163,3 +164,13 @@ Route::delete('/equipos/{equipo}', [EquipoController::class, 'destroy'])
     ->whereNumber('equipo')
     ->middleware(['auth', 'can:administrar'])
     ->name('equipos.destroy');
+
+Route::post('/equipos/{equipo}/imagenes', [EquipoImagenController::class, 'store'])
+    ->whereNumber('equipo')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.imagenes.store');
+
+Route::get('/imagenes/{imagen}', [EquipoImagenController::class, 'show'])
+    ->whereNumber('imagen')
+    ->middleware(['auth', 'can:equipos.consultar'])
+    ->name('imagenes.show');
