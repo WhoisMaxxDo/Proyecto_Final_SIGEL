@@ -3,6 +3,7 @@
 use App\Http\Controllers\CalendarioController;
 use App\Http\Controllers\PrestamoController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProveedorController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -44,3 +45,7 @@ Route::post('/prestamos/{prestamo}/devolver', [PrestamoController::class, 'devol
     ->whereNumber('prestamo')
     ->middleware(['auth', 'can:prestamos.registrar'])
     ->name('prestamos.devolver');
+
+Route::get('/proveedores', [ProveedorController::class, 'index'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.index');
