@@ -10,9 +10,9 @@ class InventarioSeeder extends Seeder
     public function run(): void
     {
         $categorias = [
-            ['nombre' => 'Computo', 'descripcion' => 'Laptops y tabletas', 'dias_max_prestamo' => 7],
-            ['nombre' => 'Audiovisual', 'descripcion' => 'Proyectores, camaras y parlantes', 'dias_max_prestamo' => 3],
-            ['nombre' => 'Electronica', 'descripcion' => 'Equipo de medicion y prototipado', 'dias_max_prestamo' => 14],
+            ['nombre' => 'Computo', 'dias_max_prestamo' => 7],
+            ['nombre' => 'Audiovisual', 'dias_max_prestamo' => 3],
+            ['nombre' => 'Electronica', 'dias_max_prestamo' => 14],
         ];
 
         foreach ($categorias as $categoria) {
