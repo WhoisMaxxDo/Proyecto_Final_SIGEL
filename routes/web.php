@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CalendarioController;
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\UsuarioController;
@@ -126,3 +127,39 @@ Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy']
     ->whereNumber('categoria')
     ->middleware(['auth', 'can:administrar'])
     ->name('categorias.destroy');
+
+Route::get('/equipos', [EquipoController::class, 'index'])
+    ->middleware(['auth', 'can:equipos.consultar'])
+    ->name('equipos.index');
+
+Route::post('/equipos/preferencia', [EquipoController::class, 'guardarPreferencia'])
+    ->middleware(['auth', 'can:equipos.consultar'])
+    ->name('equipos.preferencia');
+
+Route::get('/equipos/crear', [EquipoController::class, 'create'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.create');
+
+Route::post('/equipos', [EquipoController::class, 'store'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.store');
+
+Route::get('/equipos/{equipo}', [EquipoController::class, 'show'])
+    ->whereNumber('equipo')
+    ->middleware(['auth', 'can:equipos.consultar'])
+    ->name('equipos.show');
+
+Route::get('/equipos/{equipo}/editar', [EquipoController::class, 'edit'])
+    ->whereNumber('equipo')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.edit');
+
+Route::put('/equipos/{equipo}', [EquipoController::class, 'update'])
+    ->whereNumber('equipo')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.update');
+
+Route::delete('/equipos/{equipo}', [EquipoController::class, 'destroy'])
+    ->whereNumber('equipo')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('equipos.destroy');
