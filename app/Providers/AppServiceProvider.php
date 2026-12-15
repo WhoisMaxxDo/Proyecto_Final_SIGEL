@@ -26,6 +26,11 @@ class AppServiceProvider extends ServiceProvider
                 && ($usuario->esAdministrador() || $usuario->esOperador());
         });
 
+        Gate::define('equipos.consultar', function (User $usuario): bool {
+            return $usuario->estaActivo()
+                && ($usuario->esAdministrador() || $usuario->esOperador());
+        });
+
         Gate::define('administrar', function (User $usuario): bool {
             return $usuario->estaActivo() && $usuario->esAdministrador();
         });
