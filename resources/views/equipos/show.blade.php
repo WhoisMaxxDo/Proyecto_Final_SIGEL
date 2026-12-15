@@ -22,12 +22,35 @@
         <dd>{{ $equipo->estado }}</dd>
     </dl>
 
+    @if (session('mensaje'))
+        <p>{{ session('mensaje') }}</p>
+    @endif
+
     <section aria-labelledby="titulo-imagenes">
         <h2 id="titulo-imagenes">Imágenes</h2>
 
-        @if ($imagenes->isEmpty())
+        @forelse ($imagenes as $imagen)
+            <img src="{{ route('imagenes.show', $imagen->id) }}" alt="Imagen de {{ $equipo->nombre }}" loading="lazy">
+        @empty
             <p>Este equipo no tiene imagenes.</p>
-        @endif
+        @endforelse
     </section>
+
+    @can('administrar')
+        <form method="POST" action="{{ route('equipos.imagenes.store', $equipo->id) }}" enctype="multipart/form-data">
+            @csrf
+
+            <p>
+                <label for="imagen">Agregar imagen</label>
+                <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.webp" required>
+                <small>JPG, PNG o WebP. Máximo 2 MiB por imagen.</small>
+                @error('imagen')
+                    <span>{{ $message }}</span>
+                @enderror
+            </p>
+
+            <button type="submit">Subir imagen</button>
+        </form>
+    @endcan
 </body>
 </html>
