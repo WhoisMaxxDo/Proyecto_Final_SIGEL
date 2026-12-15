@@ -49,3 +49,13 @@ Route::post('/prestamos/{prestamo}/devolver', [PrestamoController::class, 'devol
 Route::get('/proveedores', [ProveedorController::class, 'index'])
     ->middleware(['auth', 'can:administrar'])
     ->name('proveedores.index');
+
+
+
+Route::get('/proveedores/crear', [ProveedorController::class, 'create'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.create');
+
+Route::post('/proveedores', [ProveedorController::class, 'store'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.store');
