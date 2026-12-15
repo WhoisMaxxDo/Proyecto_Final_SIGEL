@@ -45,5 +45,12 @@ class ProveedorController extends Controller
         return redirect()->route('proveedores.index')
             ->with('mensaje', 'Se actualizaron los datos del proveedor.');
     }
+    public function destroy(Proveedor $proveedor): RedirectResponse
+    {
+        $proveedor->delete();
+
+        return redirect()->route('proveedores.index')
+            ->with('mensaje', 'Se elimino el proveedor.');
+    }
 
 }

@@ -69,3 +69,8 @@ Route::put('/proveedores/{proveedor}', [ProveedorController::class, 'update'])
     ->whereNumber('proveedor')
     ->middleware(['auth', 'can:administrar'])
     ->name('proveedores.update');
+
+Route::delete('/proveedores/{proveedor}', [ProveedorController::class, 'destroy'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.destroy');
