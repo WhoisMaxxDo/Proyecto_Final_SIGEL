@@ -9,6 +9,7 @@ use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProveedorController;
 
 Route::get('/', function () {
     return auth()->check()
@@ -174,3 +175,32 @@ Route::get('/imagenes/{imagen}', [EquipoImagenController::class, 'show'])
     ->whereNumber('imagen')
     ->middleware(['auth', 'can:equipos.consultar'])
     ->name('imagenes.show');
+
+Route::get('/proveedores', [ProveedorController::class, 'index'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.index');
+
+
+
+Route::get('/proveedores/crear', [ProveedorController::class, 'create'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.create');
+
+Route::post('/proveedores', [ProveedorController::class, 'store'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.store');
+
+Route::get('/proveedores/{proveedor}/editar', [ProveedorController::class,'edit'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.edit');
+
+Route::put('/proveedores/{proveedor}', [ProveedorController::class, 'update'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.update');
+
+Route::delete('/proveedores/{proveedor}', [ProveedorController::class, 'destroy'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.destroy');
