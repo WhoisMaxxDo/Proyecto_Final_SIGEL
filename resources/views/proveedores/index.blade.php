@@ -31,6 +31,13 @@
                     <td>{{ $proveedor->informacion ?? 'Sin informacion' }}</td>
                     <td>
                         <a href="{{ route('proveedores.edit', ['proveedor' => $proveedor->id]) }}">Editar</a>
+
+                        <form method="POST" action="{{ route('proveedores.destroy', ['proveedor' => $proveedor->id]) }}">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit">Eliminar</button>
+                        </form>
                     </td>
                 </tr>
             @empty
