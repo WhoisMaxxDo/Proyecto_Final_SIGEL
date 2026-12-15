@@ -9,7 +9,7 @@
 
     <h1>Usuarios</h1>
 
-    <p><a href="{{ url('/') }}">Volver al inicio</a></p>
+    <p><a href="{{ route('panel') }}">Volver al panel</a></p>
 
     <p><a href="{{ route('usuarios.create') }}">Nuevo usuario</a></p>
 

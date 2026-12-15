@@ -7,6 +7,8 @@
 <body>
     <x-cerrar-sesion />
 
+    <p><a href="{{ route('panel') }}">Volver al panel</a></p>
+
     <h1>Solicitar préstamo</h1>
 
     @if (session('mensaje'))

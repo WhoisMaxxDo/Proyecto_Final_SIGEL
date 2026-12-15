@@ -9,6 +9,6 @@
 
     <p>No tiene permiso para acceder a esta página.</p>
 
-    <p><a href="{{ url('/') }}">Volver al inicio</a></p>
+    <p><a href="{{ url('/') }}">Volver al panel</a></p>
 </body>
 </html>
