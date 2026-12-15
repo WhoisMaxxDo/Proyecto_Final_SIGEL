@@ -41,6 +41,7 @@ return [
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+            'remember' => 60 * 24 * 14, // 14 días en minutos, igual que el Proyecto 1
         ],
     ],
 
