@@ -63,6 +63,24 @@ Route::get('/usuarios', [UsuarioController::class, 'index'])
     ->middleware(['auth', 'can:administrar'])
     ->name('usuarios.index');
 
+Route::get('/usuarios/crear', [UsuarioController::class, 'create'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.create');
+
+Route::post('/usuarios', [UsuarioController::class, 'store'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.store');
+
+Route::get('/usuarios/{usuario}/editar', [UsuarioController::class, 'edit'])
+    ->whereNumber('usuario')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.edit');
+
+Route::put('/usuarios/{usuario}', [UsuarioController::class, 'update'])
+    ->whereNumber('usuario')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.update');
+
 Route::post('/usuarios/preferencia', [UsuarioController::class, 'guardarPreferencia'])
     ->middleware(['auth', 'can:administrar'])
     ->name('usuarios.preferencia');

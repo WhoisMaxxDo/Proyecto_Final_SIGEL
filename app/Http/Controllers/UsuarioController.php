@@ -2,10 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ActualizarUsuarioRequest;
+use App\Http\Requests\GuardarUsuarioRequest;
 use App\Http\Requests\ListarUsuariosRequest;
 use App\Http\Requests\PreferenciaPaginacionRequest;
+use App\Models\Rol;
 use App\Services\UsuarioService;
 use App\Support\PreferenciaPaginacion;
+use DomainException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -40,5 +44,50 @@ class UsuarioController extends Controller
         return redirect()
             ->route('usuarios.index')
             ->withCookie(PreferenciaPaginacion::crearCookie(self::COOKIE_POR_PAGINA, $request->cantidad()));
+    }
+
+    public function create(): View
+    {
+        return view('usuarios.crear', [
+            'roles' => Rol::orderBy('id')->get(),
+        ]);
+    }
+
+    public function store(GuardarUsuarioRequest $request): RedirectResponse
+    {
+        $usuario = $this->usuarioService->crear($request->validated());
+
+        return redirect()
+            ->route('usuarios.index')
+            ->with('mensaje', 'Se creo el usuario '.$usuario->name.'.');
+    }
+
+    public function edit(int $usuario): View
+    {
+        return view('usuarios.editar', [
+            'usuario' => $this->usuarioService->buscar($usuario),
+            'roles' => Rol::orderBy('id')->get(),
+        ]);
+    }
+
+    public function update(ActualizarUsuarioRequest $request, int $usuario): RedirectResponse
+    {
+        $registro = $this->usuarioService->buscar($usuario);
+
+        try {
+            $registro = $this->usuarioService->actualizar(
+                $registro,
+                $request->validated(),
+                (int) $request->user()->id,
+            );
+        } catch (DomainException $error) {
+            return back()
+                ->withInput($request->except('password', 'password_confirmation'))
+                ->withErrors(['general' => $error->getMessage()]);
+        }
+
+        return redirect()
+            ->route('usuarios.index')
+            ->with('mensaje', 'Se actualizo el usuario '.$registro->name.'.');
     }
 }
