@@ -33,4 +33,17 @@ class ProveedorController extends Controller
             ->with('mensaje', 'Se guardo el proveedor.');
     }
 
+    public function edit(Proveedor $proveedor): View
+    {
+        return view('proveedores.editar', ['proveedor' => $proveedor]);
+    }
+
+    public function update(GuardarProveedorRequest $request, Proveedor $proveedor): RedirectResponse
+    {
+        $proveedor->update($request->validated());
+
+        return redirect()->route('proveedores.index')
+            ->with('mensaje', 'Se actualizaron los datos del proveedor.');
+    }
+
 }

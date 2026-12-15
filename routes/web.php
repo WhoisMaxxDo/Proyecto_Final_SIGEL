@@ -59,3 +59,13 @@ Route::get('/proveedores/crear', [ProveedorController::class, 'create'])
 Route::post('/proveedores', [ProveedorController::class, 'store'])
     ->middleware(['auth', 'can:administrar'])
     ->name('proveedores.store');
+
+Route::get('/proveedores/{proveedor}/editar', [ProveedorController::class,'edit'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.edit');
+
+Route::put('/proveedores/{proveedor}', [ProveedorController::class, 'update'])
+    ->whereNumber('proveedor')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('proveedores.update');
