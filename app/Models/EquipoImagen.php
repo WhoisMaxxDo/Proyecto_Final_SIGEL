@@ -7,6 +7,18 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class EquipoImagen extends Model
 {
+    /**
+     * Tipos de contenido permitidos y sus extensiones. La primera es la
+     * que se usa al guardar el archivo.
+     */
+    public const PERMITIDOS = [
+        'image/jpeg' => ['jpg', 'jpeg'],
+        'image/png' => ['png'],
+        'image/webp' => ['webp'],
+    ];
+
+    public const CARPETA = 'equipos';
+
     protected $table = 'equipo_imagenes';
 
     public $timestamps = false;
