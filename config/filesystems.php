@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Las imagenes de equipos son privadas: solo se sirven por imagenes.show.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],
