@@ -22,9 +22,6 @@ class Categoria extends Model
         ];
     }
 
-    /**
-     * Preparada para cuando exista el modelo Equipo; no se usa todavia.
-     */
     public function equipos(): HasMany
     {
         return $this->hasMany(Equipo::class, 'categoria_id');
