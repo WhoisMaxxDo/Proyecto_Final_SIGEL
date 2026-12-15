@@ -19,6 +19,7 @@
                 <th>Correo</th>
                 <th>Telefono</th>
                 <th>Informacion</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -28,10 +29,13 @@
                     <td>{{ $proveedor->correo ?? 'Sin correo' }}</td>
                     <td>{{ $proveedor->telefono ?? 'Sin telefono' }}</td>
                     <td>{{ $proveedor->informacion ?? 'Sin informacion' }}</td>
+                    <td>
+                        <a href="{{ route('proveedores.edit', ['proveedor' => $proveedor->id]) }}">Editar</a>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">Todavia no hay proveedores registrados.</td>
+                    <td colspan="5">Todavia no hay proveedores registrados.</td>
                 </tr>
             @endforelse
         </tbody>
