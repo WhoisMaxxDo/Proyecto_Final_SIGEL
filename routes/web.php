@@ -7,6 +7,7 @@ use App\Http\Controllers\EquipoController;
 use App\Http\Controllers\EquipoImagenController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PrestamoController;
+use App\Http\Controllers\ReporteController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProveedorController;
@@ -204,3 +205,31 @@ Route::delete('/proveedores/{proveedor}', [ProveedorController::class, 'destroy'
     ->whereNumber('proveedor')
     ->middleware(['auth', 'can:administrar'])
     ->name('proveedores.destroy');
+
+Route::get('/reportes', [ReporteController::class, 'index'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.index');
+
+Route::get('/reportes/mas-prestados', [ReporteController::class, 'prestados'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.prestados');
+
+Route::get('/reportes/mas-prestados/csv', [ReporteController::class, 'prestadosCsv'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.prestados.csv');
+
+Route::get('/reportes/mas-solicitados', [ReporteController::class, 'solicitados'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.solicitados');
+
+Route::get('/reportes/mas-solicitados/csv', [ReporteController::class, 'solicitadosCsv'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.solicitados.csv');
+
+Route::get('/reportes/reservados-por-usuario', [ReporteController::class, 'reservados'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.reservados');
+
+Route::get('/reportes/reservados-por-usuario/csv', [ReporteController::class, 'reservadosCsv'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('reportes.reservados.csv');
