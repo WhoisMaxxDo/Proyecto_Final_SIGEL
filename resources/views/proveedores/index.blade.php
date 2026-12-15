@@ -6,6 +6,11 @@
 </head>
 <body>
     <h1>Proveedores</h1>
+    @if (session('mensaje'))
+        <p>{{ session('mensaje') }}</p>
+    @endif
+
+    <a href="{{ route('proveedores.create') }}">Agregar proveedor</a>
 
     <table>
         <thead>
