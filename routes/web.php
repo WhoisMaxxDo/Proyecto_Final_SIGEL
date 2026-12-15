@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CalendarioController;
+use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\PanelController;
 use App\Http\Controllers\PrestamoController;
 use App\Http\Controllers\UsuarioController;
@@ -94,3 +95,34 @@ Route::delete('/usuarios/{usuario}', [UsuarioController::class, 'destroy'])
 Route::post('/usuarios/preferencia', [UsuarioController::class, 'guardarPreferencia'])
     ->middleware(['auth', 'can:administrar'])
     ->name('usuarios.preferencia');
+
+Route::get('/categorias', [CategoriaController::class, 'index'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.index');
+
+Route::post('/categorias/preferencia', [CategoriaController::class, 'guardarPreferencia'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.preferencia');
+
+Route::get('/categorias/crear', [CategoriaController::class, 'create'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.create');
+
+Route::post('/categorias', [CategoriaController::class, 'store'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.store');
+
+Route::get('/categorias/{categoria}/editar', [CategoriaController::class, 'edit'])
+    ->whereNumber('categoria')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.edit');
+
+Route::put('/categorias/{categoria}', [CategoriaController::class, 'update'])
+    ->whereNumber('categoria')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.update');
+
+Route::delete('/categorias/{categoria}', [CategoriaController::class, 'destroy'])
+    ->whereNumber('categoria')
+    ->middleware(['auth', 'can:administrar'])
+    ->name('categorias.destroy');
