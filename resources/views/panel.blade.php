@@ -23,7 +23,7 @@
                     @endif
 
                     <li><a href="{{ route('usuarios.index') }}">Gestionar usuarios</a></li>
-
+                    <li><a href="{{ route('proveedores.index') }}">Gestionar proveedores</a></li>
                     @if (Route::has('reportes.index'))
                         <li><a href="{{ route('reportes.index') }}">Consultar reportes</a></li>
                     @endif
