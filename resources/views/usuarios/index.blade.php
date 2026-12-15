@@ -11,6 +11,8 @@
 
     <p><a href="{{ url('/') }}">Volver al inicio</a></p>
 
+    <p><a href="{{ route('usuarios.create') }}">Nuevo usuario</a></p>
+
     @if (session('mensaje'))
         <p>{{ session('mensaje') }}</p>
     @endif
@@ -47,6 +49,7 @@
                 <th scope="col">Correo</th>
                 <th scope="col">Rol</th>
                 <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -56,10 +59,11 @@
                     <td>{{ $usuario->email }}</td>
                     <td>{{ $usuario->rol->nombre }}</td>
                     <td>{{ $usuario->activo ? 'Activo' : 'Inactivo' }}</td>
+                    <td><a href="{{ route('usuarios.edit', $usuario->id) }}">Editar</a></td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="4">No se encontraron usuarios.</td>
+                    <td colspan="5">No se encontraron usuarios.</td>
                 </tr>
             @endforelse
         </tbody>
