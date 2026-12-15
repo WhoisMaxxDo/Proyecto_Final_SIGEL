@@ -2,7 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Rol;
 use App\Models\User;
+use DomainException;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class UsuarioService
@@ -27,5 +29,50 @@ class UsuarioService
         }
 
         return $resultado->withQueryString();
+    }
+
+    public function buscar(int $id): User
+    {
+        return User::whereNull('eliminado_en')->findOrFail($id);
+    }
+
+    public function actualizar(User $usuario, array $datos, int $actorId): User
+    {
+        $rolId = (int) $datos['rol_id'];
+        $activo = (bool) $datos['activo'];
+
+        if ($usuario->id === $actorId && $rolId !== Rol::ADMINISTRADOR) {
+            throw new DomainException('No puede quitarse su propio rol de administrador.');
+        }
+
+        if ($usuario->id === $actorId && ! $activo) {
+            throw new DomainException('No puede desactivar su propia cuenta.');
+        }
+
+        $usuario->fill([
+            'name' => $datos['name'],
+            'email' => $datos['email'],
+            'rol_id' => $rolId,
+            'activo' => $activo,
+        ]);
+
+        if (! empty($datos['password'])) {
+            $usuario->password = $datos['password'];
+        }
+
+        $usuario->save();
+
+        return $usuario;
+    }
+
+    public function crear(array $datos): User
+    {
+        return User::create([
+            'name' => $datos['name'],
+            'email' => $datos['email'],
+            'rol_id' => (int) $datos['rol_id'],
+            'password' => $datos['password'],
+            'activo' => (bool) ($datos['activo'] ?? true),
+        ]);
     }
 }
