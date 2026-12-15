@@ -3,10 +3,13 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CalendarioController;
 use App\Http\Controllers\PrestamoController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return auth()->check()
+        ? redirect()->route('calendario.index')
+        : redirect()->route('login');
 });
 
 Route::get('/prestamos', [PrestamoController::class, 'index'])
@@ -55,3 +58,11 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'destroy'])
     ->middleware('auth')
     ->name('logout');
+
+Route::get('/usuarios', [UsuarioController::class, 'index'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.index');
+
+Route::post('/usuarios/preferencia', [UsuarioController::class, 'guardarPreferencia'])
+    ->middleware(['auth', 'can:administrar'])
+    ->name('usuarios.preferencia');
